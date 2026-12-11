@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://walkinband-creator.github.io/awei-house/sitemap.xml
