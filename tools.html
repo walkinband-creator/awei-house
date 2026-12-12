@@ -58,6 +58,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10p
 dl div{background:#ffffff26;border-radius:16px;padding:10px 14px}
 dt{font-size:12px;font-weight:900;opacity:.85}
 dd{font-size:19px;font-weight:900}
+.done .send{background:#06c755}
 .privacy{font-size:12px;color:#4d5578;text-align:right;margin-top:12px}
 .share{margin-top:16px}
 .share .btn{flex:1 1 150px}
@@ -267,20 +268,26 @@ taxForm.addEventListener('input',()=>{
 });
 tax();
 
-// 估價／找房：組成文字、複製，讓客人貼到 LINE（網站不收集、不儲存資料）
+// 估價／找房：組成文字，手機直接帶進阿瑋的官方 LINE（客人按送出）；網站不收集、不儲存資料
+const OA=encodeURIComponent('@156qdbxt');
+const ADD='https://line.me/R/ti/p/'+OA;
+const phone=matchMedia('(pointer:coarse)').matches;
 document.querySelectorAll('form.ask').forEach(form=>{
   const done=document.createElement('div');done.className='done';done.hidden=true;
-  done.innerHTML='<p role="status"></p><pre></pre><div class="row"><a class="btn" href="https://line.me/ti/p/y-p7WTCV0T" target="_blank" rel="noopener">打開 LINE，貼上送出</a><button type="button" class="btn light">再複製一次</button></div>';
+  done.innerHTML='<p role="status"></p><pre></pre><div class="row"><a class="btn send" target="_blank" rel="noopener"></a>'+(phone?'<a class="btn light" href="'+ADD+'" target="_blank" rel="noopener">先加好友</a>':'')+'<button type="button" class="btn light">再複製一次</button></div>';
+  const send=done.querySelector('.send');
+  send.textContent=phone?'用官方 LINE 送出 →':'加官方 LINE 好友，貼上送出';
   form.after(done);
   const copy=async()=>{
     const msg=done.querySelector('[role=status]');
-    try{await navigator.clipboard.writeText(done.querySelector('pre').textContent);msg.innerHTML='<b>訊息複製好了！</b>打開 LINE 貼上、按送出就完成。'}
-    catch{msg.innerHTML='<b>請按住下面的文字複製</b>，再貼到 LINE。'}
+    try{await navigator.clipboard.writeText(done.querySelector('pre').textContent);msg.innerHTML=phone?'<b>最後一步！</b>按下面的鈕打開官方 LINE，內容已經打好，<b>按送出阿瑋才收得到</b>。還沒加好友的請先加好友。':'<b>訊息複製好了！</b>加官方 LINE 好友（@156qdbxt），貼上送出才算完成。用手機開這頁會更快。'}
+    catch{msg.innerHTML=phone?'<b>按下面的鈕打開官方 LINE</b>，按送出阿瑋才收得到。':'<b>請選取下面的文字複製</b>，貼到官方 LINE（@156qdbxt）。'}
   };
   done.querySelector('button').onclick=copy;
   form.addEventListener('submit',e=>{
     e.preventDefault();
     done.querySelector('pre').textContent=[form.dataset.title,...[...new FormData(form)].filter(([,v])=>v.trim()).map(([k,v])=>`${k}：${v.trim()}`)].join('\n');
+    send.href=phone?'https://line.me/R/oaMessage/'+OA+'/?'+encodeURIComponent(done.querySelector('pre').textContent):ADD;
     done.hidden=false;copy();done.scrollIntoView({block:'nearest',behavior:'smooth'});
   });
   form.addEventListener('input',()=>done.hidden=true);
