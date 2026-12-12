@@ -78,7 +78,7 @@ footer{background:var(--ink);color:#d3ddff;padding:40px var(--pad);font-size:13p
 <body>
 <header>
   <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="46" height="46">認真阿瑋</a>
-  <div class="row"><a class="btn light" href="index.html">← 回首頁</a><a class="btn light" href="tools.html">房貸試算</a><a class="btn" href="https://line.me/ti/p/y-p7WTCV0T" target="_blank" rel="noopener">LINE 找我</a></div>
+  <div class="row"><a class="btn light" href="index.html">← 回首頁</a><a class="btn light" href="tools.html">房貸試算</a><a class="btn" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">LINE 找我</a></div>
 </header>
 
 <div class="banner">
@@ -145,7 +145,7 @@ grid.addEventListener('click',e=>{
   dlg.innerHTML=`<button class="close" aria-label="關閉">✕</button>
     ${h.n?`<div class="stage"><img src="img/h/${h.k}/1.webp" alt="${esc(h.name)}"><button class="prev" aria-label="上一張">←</button><button class="next" aria-label="下一張">→</button><span class="count">1／${h.n}</span></div>`:''}
     <div class="detail"><h2>${esc(h.name)}</h2><p class="addr">${esc(h.addr)}</p><dl>${info.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-    <div class="row"><a class="btn" href="https://line.me/ti/p/y-p7WTCV0T" target="_blank" rel="noopener">LINE 問這間</a><a class="btn light" href="tel:0930898193">打給阿瑋</a><a class="btn light" href="tools.html?price=${h.price}#loan">算月付多少</a></div></div>`;
+    <div class="row"><a class="btn" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">LINE 問這間</a><a class="btn light" href="tel:0930898193">打給阿瑋</a><a class="btn light" href="tools.html?price=${h.price}#loan">算月付多少</a></div></div>`;
   const go=d=>{i=(i-1+d+h.n)%h.n+1;dlg.querySelector('.stage img').src=`img/h/${h.k}/${i}.webp`;dlg.querySelector('.count').textContent=`${i}／${h.n}`};
   if(h.n){dlg.querySelector('.prev').onclick=()=>go(-1);dlg.querySelector('.next').onclick=()=>go(1)}
   dlg.querySelector('.close').onclick=()=>dlg.close();
