@@ -338,10 +338,11 @@ html{overflow-x:clip}
 .deals li:before{content:"";position:absolute;inset:8px;border:2px solid #ffd98a;border-radius:12px;pointer-events:none}
 .deals li:hover{box-shadow:0 30px 50px -20px #f04a35aa}
 .deals .ribbon{background:#ffd98a;color:#9e0b0b;border-radius:99px;padding:2px 22px;font-weight:900;font-size:15px;letter-spacing:.2em}
-.deals strong{font-size:clamp(40px,4.4vw,76px);font-weight:900;line-height:1.15;color:#ffe7ae;text-shadow:0 4px 0 #7d0606;margin:6px 0}
+.deals strong{font-size:clamp(28px,2.6vw,44px);font-weight:900;line-height:1.2;color:#ffe7ae;text-shadow:0 3px 0 #7d0606;margin:4px 0;white-space:nowrap}
+.deals .deal{margin-top:auto;font-size:clamp(34px,3.2vw,56px);line-height:1.1;color:#fff}
+.deals .deal small{margin:0 0 0 4px;padding:0;font:900 15px "Noto Sans TC",sans-serif;color:#fff}
 .deals h3{width:100%;border-top:1px solid #ffd98a80;padding-top:14px;font-size:clamp(18px,1.5vw,26px);line-height:1.4}
-.deals li>p:not(.ribbon){font-size:13px;line-height:1.6}
-.deals small{margin-top:auto;padding-top:6px;font-size:11px;color:#ffd98a;letter-spacing:.1em}
+.deals li>small{padding-top:6px;font-size:11px;color:#ffd98a;letter-spacing:.1em}
 @media (max-width:1100px){.deals{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.deals{grid-template-columns:1fr 1fr}.deals li{padding:20px 12px 18px}.deals li:last-child:nth-child(odd){grid-column:1/-1}}
 /* 自介照片不變形 */
@@ -452,11 +453,21 @@ html{overflow-x:clip}
       <div><b class="en">0</b>成交糾紛</div>
     </div>
     <ul class="deals">
-      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀<br>成交</strong><h3>八小時成交</h3><p>最快紀錄，八小時成交一間房子</p><small>認真阿瑋・內壢王</small></li>
-      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀<br>成交</strong><h3>兩天成交</h3><p>買方指定社區代尋，委託兩天成交</p><small>認真阿瑋・內壢王</small></li>
-      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀<br>成交</strong><h3>內壢電梯大樓</h3><p>順利成交</p><small>認真阿瑋・內壢王</small></li>
-      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀<br>成交</strong><h3>內壢三房</h3><p>順利成交</p><small>認真阿瑋・內壢王</small></li>
-      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀<br>成交</strong><h3>大溪別墅</h3><p>順利成交</p><small>認真阿瑋・內壢王</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>雲林口湖國小旁稀有建地</h3><p class="deal en">133<small>萬</small></p><small>64.86 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>布查花園三房車</h3><p class="deal en">910<small>萬</small></p><small>38.41 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>富台國小公寓大兩房</h3><p class="deal en">360<small>萬</small></p><small>17.15 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>維多利亞｜內壢後站3+1房雙車</h3><p class="deal en">2,350<small>萬</small></p><small>78.74 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>鴻福大街美麗3+1房</h3><p class="deal en">800<small>萬</small></p><small>36.6 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>平東路透天</h3><p class="deal en">900<small>萬</small></p><small>25.61 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>麗寶愛琴海溫馨三房車</h3><p class="deal en">1,056<small>萬</small></p><small>39.03 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>東方之星II景觀三房車</h3><p class="deal en">980<small>萬</small></p><small>38.3 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>中央麗寶邊間景觀1+1房</h3><p class="deal en">565<small>萬</small></p><small>19.326 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>平鎮大昌路景觀大四房</h3><p class="deal en">390<small>萬</small></p><small>33.55 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>龍東路收租七套房透天</h3><p class="deal en">1,550<small>萬</small></p><small>47.43 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>美麗殿花園廣場景觀套房</h3><p class="deal en">569<small>萬</small></p><small>18.46 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>內壢前站亞爵麗緻三房車位</h3><p class="deal en">1,015<small>萬</small></p><small>39.95 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>新上城兩房車</h3><p class="deal en">1,177<small>萬</small></p><small>36.75 坪・認真阿瑋</small></li>
+      <li class="reveal"><p class="ribbon">賀 榜</p><strong>賀成交</strong><h3>國王花園大三房</h3><p class="deal en">820<small>萬</small></p><small>38.25 坪・認真阿瑋</small></li>
     </ul>
   </div>
 </section>
