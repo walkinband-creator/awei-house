@@ -73,6 +73,7 @@ dd{font-weight:900}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 footer{background:var(--ink);color:#d3ddff;padding:40px var(--pad);font-size:13px;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:900px){.filters{grid-template-columns:1fr 1fr;margin-top:-60px}.filters label:first-child{grid-column:1/-1}header .btn.light{display:none}}
+.asktip{font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -145,7 +146,17 @@ grid.addEventListener('click',e=>{
   dlg.innerHTML=`<button class="close" aria-label="關閉">✕</button>
     ${h.n?`<div class="stage"><img src="img/h/${h.k}/1.webp" alt="${esc(h.name)}"><button class="prev" aria-label="上一張">←</button><button class="next" aria-label="下一張">→</button><span class="count">1／${h.n}</span></div>`:''}
     <div class="detail"><h2>${esc(h.name)}</h2><p class="addr">${esc(h.addr)}</p><dl>${info.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-    <div class="row"><a class="btn" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">LINE 問這間</a><a class="btn light" href="tel:0930898193">打給阿瑋</a><a class="btn light" href="tools.html?price=${h.price}#loan">算月付多少</a></div></div>`;
+    <div class="row"><a class="btn ask" target="_blank" rel="noopener">LINE 問這間</a><a class="btn light" href="tel:0930898193">打給阿瑋</a><a class="btn light" href="tools.html?price=${h.price}#loan">算月付多少</a></div><p class="asktip" role="status" hidden></p></div>`;
+  // 問這間：手機直接把物件帶進官方 LINE；電腦先複製，加好友後貼上
+  const ask=dlg.querySelector('.ask'),tip=dlg.querySelector('.asktip');
+  const msg=['【我想問這間】',h.name,h.addr,`總價 ${money(h.price)} 萬`,'https://walkinband-creator.github.io/awei-house/listings.html?k='+h.k].join('\n');
+  const phone=matchMedia('(pointer:coarse)').matches;
+  ask.href=phone?'https://line.me/R/oaMessage/%40156qdbxt/?'+encodeURIComponent(msg):'https://line.me/R/ti/p/%40156qdbxt';
+  ask.addEventListener('click',()=>{
+    if(phone){tip.textContent='LINE 裡按「送出」阿瑋才收得到。還沒加好友請先加 @156qdbxt。';tip.hidden=false;return}
+    navigator.clipboard.writeText(msg).then(()=>tip.textContent='物件資料複製好了，加好友後貼上送出就可以。',()=>tip.textContent='加好友後，跟阿瑋說物件名稱：'+h.name);
+    tip.hidden=false;
+  });
   const go=d=>{i=(i-1+d+h.n)%h.n+1;dlg.querySelector('.stage img').src=`img/h/${h.k}/${i}.webp`;dlg.querySelector('.count').textContent=`${i}／${h.n}`};
   if(h.n){dlg.querySelector('.prev').onclick=()=>go(-1);dlg.querySelector('.next').onclick=()=>go(1)}
   dlg.querySelector('.close').onclick=()=>dlg.close();
