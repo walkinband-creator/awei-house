@@ -539,5 +539,14 @@ rail.addEventListener('pointerleave',()=>paused=false);
 if(canSee)new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(rail);
 if(!calm)setInterval(()=>{if(seen&&!paused)step(1)},3200);
 </script>
+<script>
+// 電腦沒有撥號功能：按撥號鈕時直接顯示號碼並複製（手機照常撥號）
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="tel:"]');
+  if(!a||matchMedia('(pointer:coarse)').matches)return;
+  a.textContent='0930-898-193';
+  navigator.clipboard?.writeText('0930898193').then(()=>a.textContent='0930-898-193 已複製',()=>{});
+});
+</script>
 </body>
 </html>

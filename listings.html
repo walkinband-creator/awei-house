@@ -167,5 +167,14 @@ apply();
 const want=new URLSearchParams(location.search).get('k');
 if(want&&ALL.some(h=>h.k===want)){shown=list.findIndex(h=>h.k===want)+24;render();grid.querySelector(`[data-k="${CSS.escape(want)}"]`)?.click()}
 </script>
+<script>
+// 電腦沒有撥號功能：按撥號鈕時直接顯示號碼並複製（手機照常撥號）
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="tel:"]');
+  if(!a||matchMedia('(pointer:coarse)').matches)return;
+  a.textContent='0930-898-193';
+  navigator.clipboard?.writeText('0930898193').then(()=>a.textContent='0930-898-193 已複製',()=>{});
+});
+</script>
 </body>
 </html>
