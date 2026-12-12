@@ -58,6 +58,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10p
 dl div{background:#ffffff26;border-radius:16px;padding:10px 14px}
 dt{font-size:12px;font-weight:900;opacity:.85}
 dd{font-size:19px;font-weight:900}
+.privacy{font-size:12px;color:#4d5578;text-align:right;margin-top:12px}
 .share{margin-top:16px}
 .share .btn{flex:1 1 150px}
 #loanShare img{margin:14px auto 0;width:min(100%,340px);border-radius:18px;box-shadow:0 20px 40px -28px var(--blue)}
@@ -131,13 +132,14 @@ footer{background:var(--ink);color:#d3ddff;padding:40px var(--pad);font-size:13p
       <div class="fields">
         <label>怎麼稱呼你<input name="怎麼稱呼" autocomplete="name" placeholder="王先生／王小姐"></label>
         <label>地區<select name="地區"><option>內壢</option><option>中壢</option><option>平鎮</option><option>其他</option></select></label>
-        <label>路名或社區（不用門牌）<input name="路名或社區" required placeholder="例如 忠孝路、愛琴海"></label>
+        <label class="wide">房屋地址（到門牌、樓層，估價才準）<input name="房屋地址" required autocomplete="street-address" placeholder="例如 中壢區忠孝路○○號○樓（社區名也可以一起寫）"></label>
         <label>房子類型<select name="類型"><option>電梯大樓</option><option>華廈</option><option>公寓</option><option>透天</option><option>店面</option><option>土地</option><option>其他</option></select></label>
         <label>大概幾坪<input name="坪數" placeholder="例如 35"></label>
         <label>屋齡大概<input name="屋齡" placeholder="例如 15 年"></label>
         <label class="wide">想補充的<textarea name="補充" placeholder="有車位、剛裝潢、想什麼時候賣…"></textarea></label>
       </div>
       <button class="btn" type="submit">產生訊息 →</button>
+      <p class="privacy">🔒 個資保護：地址只用來幫你估價，不公開、不轉給別人。這個網站不會儲存你填的資料，要你自己按送出，阿瑋才收得到。</p>
     </form>
   </div>
 </section>
