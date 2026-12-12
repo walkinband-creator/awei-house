@@ -58,6 +58,9 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10p
 dl div{background:#ffffff26;border-radius:16px;padding:10px 14px}
 dt{font-size:12px;font-weight:900;opacity:.85}
 dd{font-size:19px;font-weight:900}
+.share{margin-top:16px}
+.share .btn{flex:1 1 150px}
+#loanShare img{margin:14px auto 0;width:min(100%,340px);border-radius:18px;box-shadow:0 20px 40px -28px var(--blue)}
 .note{font-size:13px;color:#4d5578;margin-top:14px}
 footer{background:var(--ink);color:#d3ddff;padding:40px var(--pad);font-size:13px;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:900px){section{grid-template-columns:minmax(0,1fr)}header .btn.light{display:none}}
@@ -93,6 +96,8 @@ footer{background:var(--ink);color:#d3ddff;padding:40px var(--pad);font-size:13p
       <p class="big en"><span id="monthly">0</span><small>元</small></p>
       <dl id="loanMore"></dl>
     </div>
+    <div class="row share"><button type="button" class="btn" id="loanCopy">一鍵複製結果</button><button type="button" class="btn light" id="loanPic">存成圖片分享</button></div>
+    <div class="done" id="loanShare" hidden><p role="status"></p><pre></pre><img alt="房貸試算結果圖" hidden></div>
     <p class="note">這是用「本息平均攤還」算的參考值。實際成數、利率、年限要看銀行審核你的條件。另外還要準備稅費、代書費、仲介服務費。</p>
   </div>
 </section>
@@ -180,12 +185,68 @@ function loan(){
   $('#loanLabel').textContent=grace?`寬限期後每月大約繳`:'每月大約繳';
   $('#monthly').textContent=fmt(pay);
   const total=pay*m+interestOnly*grace*12-P;
-  $('#loanMore').innerHTML=cells([
+  const rows=[
     ['貸款金額',fmtW(P/10000)+' 萬'],['自備款',fmtW(price-P/10000)+' 萬'],
     ...(grace?[['寬限期內月繳',fmt(interestOnly)+' 元']]:[]),
-    ['總利息約',fmt(total/10000)+' 萬'],['建議家庭月收入',fmtW(pay*3/10000)+' 萬以上']]);
+    ['總利息約',fmt(total/10000)+' 萬'],['建議家庭月收入',fmtW(pay*3/10000)+' 萬以上']];
+  $('#loanMore').innerHTML=cells(rows);
+  last={label:$('#loanLabel').textContent,monthly:fmt(pay),rows,
+    cond:`總價 ${fmtW(price)} 萬・貸 ${ratio} %・利率 ${n(loanForm.rate.value)} %・${years} 年${grace?`・寬限 ${grace} 年`:''}`};
+  $('#loanShare').hidden=true;
 }
+
+// 試算結果分享：複製文字、存成圖片（全部在客人自己的裝置上做，網站不收資料）
+let last;
+const SITE='https://walkinband-creator.github.io/awei-house/tools.html';
+const FOOT=['劉晉瑋｜認真阿瑋 AKA 內壢王　0930-898-193','永慶不動產｜內壢吉富忠孝加盟店　吉富恒昌有限公司','不動產經紀人 許玲燕 (113)桃市經字第001992號'];
+const HINT='試算結果僅供參考，實際以銀行審核為準';
+const shareBox=$('#loanShare'),shareMsg=shareBox.querySelector('p'),sharePre=shareBox.querySelector('pre'),shareImg=shareBox.querySelector('img');
+const showShare=(msg,text,src)=>{
+  shareMsg.innerHTML=msg;sharePre.textContent=text||'';sharePre.hidden=!text;
+  if(src)shareImg.src=src;shareImg.hidden=!src;shareBox.hidden=false;
+  shareBox.scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+$('#loanCopy').onclick=async()=>{
+  const text=['【房貸試算】',last.cond,`${last.label} ${last.monthly} 元`,...last.rows.map(([k,v])=>`${k}：${v}`),'',HINT,'自己算算看👉 '+SITE,'',...FOOT].join('\n');
+  try{await navigator.clipboard.writeText(text);showShare('<b>複製好了！</b>到 LINE 貼上就能傳給家人。',text)}
+  catch{showShare('<b>請按住下面的文字複製</b>，再傳給家人。',text)}
+};
+function drawCard(){
+  const c=document.createElement('canvas'),W=1080,H=1350;c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  const t=(s,px,py,size,color,weight=900,align='left',max=W-140)=>{x.font=`${weight} ${size}px "Noto Sans TC","Microsoft JhengHei",sans-serif`;x.fillStyle=color;x.textAlign=align;x.fillText(s,px,py,max)};
+  const box=(px,py,w,h,r,color)=>{x.fillStyle=color;x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill()};
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0c1d99');g.addColorStop(.55,'#1c3fee');g.addColorStop(1,'#4d8dff');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  t('房貸試算',70,140,84,'#fff');
+  t(last.cond,70,208,34,'#dbe6ff',500);
+  box(50,260,W-100,300,44,'#fff');
+  t(last.label,W/2,340,40,'#0a0f2e',900,'center');
+  t(last.monthly+' 元',W/2,490,130,'#1c3fee',900,'center');
+  last.rows.forEach(([k,v],i)=>{const y=600+i*86;box(50,y,W-100,72,22,'rgba(255,255,255,.16)');t(k,84,y+48,32,'#dbe6ff',500);t(v,W-84,y+49,38,'#fff',900,'right',560)});
+  t(HINT,70,1115,28,'#dbe6ff',500);
+  box(0,1150,W,200,0,'#0a0f2e');
+  t(FOOT[0],70,1215,36,'#fff');
+  t(FOOT[1],70,1265,28,'#d3ddff',500);
+  t(FOOT[2],70,1310,28,'#d3ddff',500);
+  return c.toDataURL('image/png');
+}
+$('#loanPic').onclick=()=>{
+  const url=drawCard();
+  const bytes=Uint8Array.from(atob(url.split(',')[1]),ch=>ch.charCodeAt(0));
+  const file=new File([bytes],'房貸試算.png',{type:'image/png'});
+  // 手機：直接叫出分享選單；電腦：下載圖檔。都不行就長按下面那張圖
+  if(matchMedia('(pointer:coarse)').matches){
+    showShare('<b>圖做好了！</b>沒有跳出分享選單的話，長按下面的圖就能儲存或轉傳。','',url);
+    if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(()=>{});
+  }else{
+    const a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();
+    showShare('<b>圖片下載好了！</b>在「下載」資料夾，直接傳給家人就可以。','',url);
+  }
+};
 loanForm.addEventListener('input',loan);loan();
+// 先把畫圖要用的字載好
+document.fonts&&['500','900'].forEach(w=>document.fonts.load(w+' 30px "Noto Sans TC"',['房貸試算總價萬貸利率年寬限後每月大約繳元金額自備款內息建議家庭收入以上',HINT,...FOOT].join('')).catch(()=>{}));
 
 // 房地合一稅 2.0（個人、境內居住者）
 const taxForm=$('#taxForm');
