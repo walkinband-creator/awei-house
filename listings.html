@@ -75,13 +75,14 @@ footer{background:var(--ink);color:#e4e0d8;padding:40px var(--pad);font-size:13p
 @media (max-width:900px){.filters{grid-template-columns:1fr 1fr;margin-top:-60px}.filters label:first-child{grid-column:1/-1}header .btn.light{display:none}}
 .asktip{font-size:13px;margin-top:10px}
 </style>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <header>
   <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="46" height="46">認真阿瑋</a>
   <div class="row"><a class="btn light" href="index.html">← 回首頁</a><a class="btn light" href="tools.html#loan">房貸試算</a><a class="btn sellbtn" href="tools.html#service">我想賣房</a><a class="btn" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">LINE 找我</a></div>
 </header>
+<nav class="mtabs" aria-label="手機選單"><a href="index.html">首頁</a><a href="listings.html" aria-current="page">找房子</a><a href="tools.html#service" class="sell">我想賣房</a><a href="tools.html#loan">房貸試算</a></nav>
 
 <div class="banner">
   <h1>找一間，<br>住得爽的。</h1>
@@ -177,5 +178,6 @@ document.addEventListener('click',e=>{
   navigator.clipboard?.writeText('0930898193').then(()=>a.textContent='0930-898-193 已複製',()=>{});
 });
 </script>
+<div class="mdock"><a href="tel:0930898193">打電話</a><a class="line" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">LINE 找阿瑋</a></div>
 </body>
 </html>

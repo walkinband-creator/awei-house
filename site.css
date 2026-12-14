@@ -22,3 +22,24 @@ body:not(.home){padding-top:68px}
 /* 內頁大標區：和首頁同一套深色 */
 body:not(.home) .banner{background:radial-gradient(90% 90% at 0% 0%,#5a191c 0%,transparent 65%),linear-gradient(165deg,#1b1719,#0d0c0e);color:#fff;border-radius:0}
 body:not(.home) main .btn.light,body .banner .btn.light{background:#fff;color:#141212;border:1px solid #14121226}
+/* 手機版：上方一排品牌＋一排四格選單，底部固定聯絡列 */
+.mtabs,.mdock{display:none}
+@media (max-width:900px){
+ html{scroll-padding-top:112px}
+ body header,body.home header{height:54px;justify-content:center;border-bottom:0;box-shadow:none;padding:0 12px}
+ body header .btn,body.home header .btn.sellbtn,body header .row,body header .hbtns,body header nav{display:none}
+ .mtabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;top:54px;left:0;right:0;z-index:59;height:48px;background:#141212;border-bottom:3px solid #e0292b;box-shadow:0 12px 22px -16px #000}
+ .mtabs a{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
+ .mtabs a[aria-current]{border-bottom-color:#fff}
+ .mtabs a.sell{background:#ffd166;color:#141212}
+ body:not(.home){padding-top:102px}
+ body.home .cover{padding-top:118px}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ body .mdock,body .dock{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;position:fixed;left:0;right:0;bottom:0;top:auto;translate:none;transform:none;width:100%;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#141212;border-radius:0;border:0;z-index:58;backdrop-filter:none;-webkit-backdrop-filter:none}
+ body .mdock a,body .dock .btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:4px;background:#fff;color:#141212;font-weight:900;font-size:15px;box-shadow:none}
+ body .mdock a.line,body .dock .btn:last-child{background:#e0292b;color:#fff}
+ body:not(.home) .banner{padding-top:28px}
+ body:not(.home) .banner nav .btn{min-height:42px;padding:0 4px;font-size:13px;white-space:nowrap}
+ body:not(.home) .banner nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+}
+@media (max-width:900px){body .mtabs{gap:0;margin:0;padding:0}body .mtabs a{border-radius:0;padding:0;margin:0}}
