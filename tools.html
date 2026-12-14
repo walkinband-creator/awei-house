@@ -16,7 +16,7 @@
 <meta name="description" content="內壢房仲認真阿瑋的免費工具：房貸月付試算、房地合一稅試算、內壢中壢平鎮房屋免費估價、幫你找房。">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0a0f2e;--bg:#f5f7fc;--blue:#1c3fee;--g1:linear-gradient(115deg,#0c1d99,#1c3fee 52%,#4d8dff);--pad:clamp(16px,4vw,80px)}
+:root{--ink:#141212;--bg:#f1efea;--blue:#e0292b;--g1:linear-gradient(115deg,#a81517,#e0292b 52%,#e0292b);--pad:clamp(16px,4vw,80px)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:500;color:var(--ink);background:var(--bg);line-height:1.7}
@@ -27,8 +27,8 @@ img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;font:900 15px/1 "Noto Sans TC",sans-serif;color:#fff;background:var(--g1);cursor:pointer;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
 .btn:hover{transform:translateY(-3px)}
-.btn.light{background:#e6edff;color:var(--ink)}
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--pad);background:#ffffffe8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -24px #0c1d66}
+.btn.light{background:#ece7e1;color:var(--ink)}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--pad);background:#ffffffe8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -24px #2a1a19}
 header a.brand{display:flex;align-items:center;gap:8px;font-weight:900;white-space:nowrap}
 header img{width:46px;height:46px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -37,13 +37,13 @@ header img{width:46px;height:46px}
 .banner h1{position:relative;font-size:clamp(42px,7vw,112px);font-weight:900;letter-spacing:-.05em;line-height:1.15}
 .banner nav{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,70px);padding:clamp(48px,7vw,100px) var(--pad);align-items:start}
-section:nth-of-type(even){background:#e9efff}
+section:nth-of-type(even){background:#e8e4dc}
 h2{font-size:clamp(36px,4.6vw,72px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
 .intro p{margin-top:14px;max-width:26em}
 .box{background:#fff;border-radius:30px;padding:clamp(18px,2.6vw,38px);box-shadow:0 30px 60px -44px var(--blue)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 label{font-size:13px;font-weight:900;color:var(--blue)}
-input,select,textarea{display:block;width:100%;height:50px;margin-top:4px;padding:0 18px;border:0;border-radius:99px;background:#e9efff;color:var(--ink);font:900 16px "Noto Sans TC",sans-serif}
+input,select,textarea{display:block;width:100%;height:50px;margin-top:4px;padding:0 18px;border:0;border-radius:99px;background:#e8e4dc;color:var(--ink);font:900 16px "Noto Sans TC",sans-serif}
 textarea{height:96px;padding:12px 18px;border-radius:20px;resize:vertical;font-weight:500}
 .wide{grid-column:1/-1}
 .check{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink)}
@@ -59,48 +59,114 @@ dl div{background:#ffffff26;border-radius:16px;padding:10px 14px}
 dt{font-size:12px;font-weight:900;opacity:.85}
 dd{font-size:19px;font-weight:900}
 .done .send{background:#06c755}
-.privacy{font-size:12px;color:#4d5578;text-align:right;margin-top:12px}
+.privacy{font-size:12px;color:#57514c;text-align:right;margin-top:12px}
 .share{margin-top:16px}
 .share .btn{flex:1 1 150px}
 #loanShare img{margin:14px auto 0;width:min(100%,340px);border-radius:18px;box-shadow:0 20px 40px -28px var(--blue)}
-.note{font-size:13px;color:#4d5578;margin-top:14px}
-footer{background:var(--ink);color:#d3ddff;padding:40px var(--pad);font-size:13px;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+.note{font-size:13px;color:#57514c;margin-top:14px}
+footer{background:var(--ink);color:#e4e0d8;padding:40px var(--pad);font-size:13px;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:900px){section{grid-template-columns:minmax(0,1fr)}header .btn.light{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="site.css">
+<style id="service-style">
+html{scroll-padding-top:76px}
+#service{display:block;background:linear-gradient(165deg,#1b1719,#0d0c0e);color:#fff;padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px);border-radius:4px;box-shadow:0 30px 60px -30px #000}
+#service .shead p{display:inline-block;background:#ffd166;color:#141212;font-weight:900;padding:2px 12px}
+#service h2{font-size:clamp(32px,5.4vw,72px);line-height:1.2;margin:14px 0 20px;font-weight:900}
+#service h2 span{color:#ff6a55}
+#service .row{display:flex;flex-wrap:wrap;gap:10px}
+#service .ghost{background:transparent;border:1.5px solid #fff8}
+#service h3{font-size:clamp(20px,2.4vw,30px);margin:44px 0 16px;border-left:8px solid #e0292b;padding-left:12px;line-height:1.3}
+#service ul,#service ol{list-style:none;padding:0;margin:0}
+.reach,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.reach li{background:#fff;color:#141212;padding:20px;border-top:5px solid #e0292b;box-shadow:0 18px 30px -20px #000}
+.reach b{font-size:19px}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;background:#ffffff10;border:1px solid #ffffff26;padding:20px}
+.steps li:before{content:"0" counter(s);display:block;font:400 34px/1 Anton,Impact,sans-serif;color:#ffd166;margin-bottom:8px}
+.report{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;background:linear-gradient(120deg,#e0292b,#8f0f13);padding:clamp(20px,3vw,36px)}
+#service .report h3{margin:0 0 12px;border-color:#ffd166}
+#service .report ul li{background:#fff;color:#141212;font-weight:900;padding:10px 16px;margin-bottom:8px}
+#service .report ul li:before{content:"✓ ";color:#e0292b}
+#service .send{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:transparent;margin-top:36px;font-size:19px}
+@media (max-width:900px){.reach,.steps{grid-template-columns:1fr}.report{grid-template-columns:1fr}}
+</style>
+<style id="service-art">
+.reach li{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.brandbar{display:flex;align-items:center;gap:10px;height:56px;padding:0 18px;font-weight:900;font-size:18px;border-bottom:1px solid #0000001a}
+.brandbar .logo{height:34px;width:auto;max-width:170px;object-fit:contain}
+.brandbar .logo.fb{height:32px}
+.brandbar .line{background:#06c755;color:#fff;padding:2px 10px;border-radius:4px}
+.art{position:relative;height:200px;background:linear-gradient(160deg,#f3eeea,#ddd3ca);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art svg{width:100%;height:100%}
+.cap{padding:16px 18px 20px}
+.mock{position:relative;width:74%;background:#fff;box-shadow:0 16px 28px -14px #0008}
+.mock img{display:block;width:100%;height:126px;object-fit:cover}
+.mock p{padding:8px 10px 10px;font-size:13px}.mock p i{display:block;height:7px;width:55%;background:#e0292b;margin-top:6px}
+.mock em{position:absolute;top:8px;left:8px;background:#e0292b;color:#fff;font-style:normal;font-weight:900;font-size:12px;padding:2px 8px}
+.phone{position:relative;width:104px;height:184px;border:5px solid #141212;border-radius:16px;overflow:hidden;box-shadow:0 18px 30px -14px #000a}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone i{position:absolute;left:50%;top:45%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:#e0292be6}
+.phone i:after{content:"";position:absolute;left:17px;top:13px;border:9px solid transparent;border-left:14px solid #fff;border-right:0}
+.phone b{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 6px;font-size:12px;text-align:center;color:#fff;background:linear-gradient(#0000,#000c)}
+.chat{display:flex;gap:10px;align-items:flex-start;width:82%}
+.chat>img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 24%}
+.chat p{background:#fff;border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:13px;font-weight:900;margin-bottom:8px}
+.chat p.ph{padding:4px}.chat p.ph img{display:block;width:150px;height:100px;object-fit:cover;border-radius:10px}
+.steps svg{width:46px;height:46px;fill:none;stroke:#ff6a55;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;float:right}
+.steps b{font-size:19px}
+.report{grid-template-columns:1fr 1fr 250px}
+.sample{margin:0;background:#fff;color:#141212;border:6px solid #141212;border-radius:18px;padding:14px;font-size:12px;font-weight:900;box-shadow:0 20px 34px -18px #000}
+.sample figcaption{background:#ffd166;display:inline-block;padding:1px 8px;margin-bottom:8px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin:6px 0 12px}.bars i{flex:1;background:#e0292b}
+.dots{display:flex;gap:8px;margin:6px 0 12px}.dots b{width:26px;height:26px;border-radius:50%;background:#141212}.dots b:nth-child(n+4){background:#d9d2cb}
+.lines s{display:block;height:8px;background:#d9d2cb;margin-top:7px}.lines s+s{width:65%}
+@media (max-width:1100px){.report{grid-template-columns:1fr}.sample{width:260px;margin:0 auto}}
+</style>
+<style id="seller-first">
+.banner{padding-top:16px;padding-bottom:16px}
+.banner:after{display:none}
+.banner nav{margin-top:0}
+/* 買方的「幫我找房」只在從首頁點進 #find 時單獨顯示 */
+#find{display:none}
+body:has(#find:target) #find{display:grid}
+body:has(#find:target) main>section:not(#find),body:has(#find:target) .banner{display:none}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="46" height="46">認真阿瑋</a>
-  <div class="row"><a class="btn light" href="index.html">← 回首頁</a><a class="btn light" href="listings.html">找房子</a><a class="btn" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">LINE 找我</a></div>
+  <div class="row"><a class="btn light" href="index.html">← 回首頁</a><a class="btn light" href="listings.html">找房子</a><a class="btn sellbtn" href="tools.html#service">我想賣房</a><a class="btn" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">LINE 找我</a></div>
 </header>
 
-<div class="banner">
-  <h1>先算清楚，<br>再下決定。</h1>
-  <nav><a class="btn light" href="#loan">房貸試算</a><a class="btn light" href="#tax">房地合一稅</a><a class="btn light" href="#sell">免費估價</a><a class="btn light" href="#find">幫我找房</a></nav>
-</div>
+<div class="banner"><nav><a class="btn" href="#service">委託賣房</a><a class="btn light" href="#sell">免費估價</a><a class="btn light" href="#tax">房地合一稅</a><a class="btn light" href="#loan">房貸試算</a></nav></div>
 
 <main>
-<section id="loan">
-  <div class="intro"><h2>每個月<br>要繳多少？</h2><p>填房價就好，其他數字我先幫你填常見的，想改再改。</p></div>
+<section id="service">
+  <div class="shead"><p>屋主委託服務</p><h2>房子交給我，<br><span>我這樣幫你賣。</span></h2><div class="row"><a class="btn" href="#sell">免費估價</a><a class="btn ghost" href="https://line.me/R/ti/p/%40156qdbxt" target="_blank" rel="noopener">加官方 LINE 聊聊</a></div></div>
+  <h3>曝光：讓買方看得到</h3><ul class="reach"><li><div class="brandbar"><img class="logo" src="img/brand/5168.png" alt="5168 實價登錄比價王"></div><div class="art"><div class="mock"><img src="img/h/2tkf/1.webp" alt="" loading="lazy"><p><b>環中音樂季溫馨美三房</b><i></i></p></div></div><div class="cap"><b>5168 實價登錄比價王</b><p>物件上架到 5168，讓正在比價的買方找得到。</p></div></li><li><div class="brandbar"><img class="logo fb" src="img/brand/facebook.png" alt="Facebook"><span>臉書社團</span></div><div class="art"><div class="mock"><img src="img/h/2u9e/1.webp" alt="" loading="lazy"><p><b>湯城世紀美店墅</b><i></i></p><em>每日發放</em></div></div><div class="cap"><b>臉書社團每天發放</b><p>在地買房社團天天曝光，不是貼一次就放著。</p></div></li><li><div class="brandbar"><img class="logo" src="img/brand/yungching.svg" alt="永慶房屋"></div><div class="art"><div class="mock"><img src="img/h/2udt/1.webp" alt="" loading="lazy"><p><b>忠孝路電梯六室</b><i></i></p></div></div><div class="cap"><b>永慶官網</b><p>上架永慶官網，接觸全台找房的買方。</p></div></li><li><div class="brandbar"><span>聯賣配對</span></div><div class="art"><svg viewBox="0 0 320 180" role="img" aria-label="房仲網絡配對示意"><g stroke="#e0292b" stroke-width="2" stroke-dasharray="4 5" fill="none"><path d="M160 90L45 40M160 90L40 135M160 90L105 25M160 90L275 45M160 90L282 138M160 90L215 22M160 90L110 158M160 90L218 160"/></g><g fill="#141212"><g transform="translate(45 40)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g><g transform="translate(40 135)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g><g transform="translate(105 25)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g><g transform="translate(275 45)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g><g transform="translate(282 138)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g><g transform="translate(215 22)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g><g transform="translate(110 158)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g><g transform="translate(218 160)"><circle r="15"/><circle cy="-4" r="4.5" fill="#fff"/><path d="M-8 9q8-12 16 0z" fill="#fff"/></g></g><circle cx="160" cy="90" r="36" fill="#e0292b"/><path d="M140 90l20-18 20 18v20h-14v-12h-12v12h-14z" fill="#fff"/></svg></div><div class="cap"><b>上千位房仲口袋客戶</b><p>透過聯賣網絡，每天幫你的房子配對買方。</p></div></li><li><div class="brandbar"><span>短影音</span></div><div class="art"><div class="phone"><img src="img/h/2tkf/2.webp" alt="" loading="lazy"><i></i><b>開箱帶你看</b></div></div><div class="cap"><b>短影音開箱</b><p>實地拍攝開箱影片，讓買方先被畫面吸引，再約看屋。</p></div></li><li><div class="brandbar"><span class="line">LINE</span><span>官方帳號</span></div><div class="art"><div class="chat"><img src="img/cover.webp" alt="認真阿瑋"><div><p>有間你會喜歡的新物件！</p><p class="ph"><img src="img/h/2udt/2.webp" alt="" loading="lazy"></p></div></div></div><div class="cap"><b>內壢王自己的管道</b><p>官網首推、開箱文章、官方 LINE 推播給找房中的好友。</p></div></li></ul>
+  <h3>流程：從委託到交屋</h3><ol class="steps"><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v16H14l-7 6v-6H4z"/></svg><b>看屋聊需求</b><p>了解你的時間表、貸款狀況和心中價位。</p></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V4M4 28h24M10 22v-7M17 22V9M24 22v-11"/></svg><b>行情分析定價</b><p>拿附近實價登錄和在售競品，一起訂出開價與底線。</p></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h6l3-4h6l3 4h6v16H4z"/><circle cx="16" cy="17" r="5"/></svg><b>整理與拍攝</b><p>給你整理建議，拍照、拍短影音、寫出賣點。</p></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13v7h6l13 7V6L11 13zM27 13v7"/></svg><b>全通路曝光</b><p>各平台同步上架，每天發放、每天配對。</p></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="5"/><path d="M3 27c1-12 17-12 18 0M22 7a5 5 0 010 9M24 19c4 1 5 4 5 8"/></svg><b>帶看與回饋</b><p>先了解買方預算再帶看，看完把真實反應告訴你。</p></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="7"/><path d="M18 16h12M25 16v6M30 16v4"/></svg><b>議價到交屋</b><p>幫你守價格，陪你處理簽約、稅費、貸款清償和點交。</p></li></ol>
+  <div class="report"><div><h3>每週回報銷售狀況</h3><p>委託之後不會石沉大海。每個禮拜固定跟你回報一次，讓你知道房子賣到哪裡了。</p></div><ul><li>這週做了哪些曝光</li><li>幾組詢問、幾組帶看</li><li>看過的人喜歡什麼、嫌什麼</li><li>附近行情與競爭物件的變化</li><li>下週怎麼做、價格要不要調整</li></ul><figure class="sample"><figcaption>回報畫面示意</figcaption><p>本週曝光</p><div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:85%"></i><i style="height:76%"></i></div><p>詢問・帶看</p><div class="dots"><b></b><b></b><b></b><b></b><b></b></div><p>買方回饋</p><div class="lines"><s></s><s></s></div></figure></div>
+  <div class="send"><b>想先知道你的房子值多少？</b><a class="btn" href="#sell">填資料，免費估價 ↓</a></div>
+</section>
+
+<section id="sell">
+  <div class="intro"><h2>我的房子<br>值多少？</h2><p>填一填，傳 LINE 給我，我幫你抓附近行情。不收錢，也不用馬上賣。</p></div>
   <div class="box">
-    <form id="loanForm" onsubmit="return false">
+    <form class="ask" data-title="【免費估價】">
       <div class="fields">
-        <label>房屋總價（萬）<input name="price" type="number" inputmode="decimal" min="0" value="1200"></label>
-        <label>貸款成數（%）<input name="ratio" type="number" inputmode="decimal" min="0" max="100" value="80"></label>
-        <label>年利率（%）<input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="2.5"></label>
-        <label>貸款年限<select name="years"><option>20</option><option selected>30</option><option>40</option></select></label>
-        <label>寬限期（只繳利息）<select name="grace"><option value="0">沒有</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="5">5 年</option></select></label>
+        <label>怎麼稱呼你<input name="怎麼稱呼" autocomplete="name" placeholder="王先生／王小姐"></label>
+        <label>地區<select name="地區"><option>內壢</option><option>中壢</option><option>平鎮</option><option>其他</option></select></label>
+        <label class="wide">房屋地址（到門牌、樓層，估價才準）<input name="房屋地址" required autocomplete="street-address" placeholder="例如 中壢區忠孝路○○號○樓（社區名也可以一起寫）"></label>
+        <label>房子類型<select name="類型"><option>電梯大樓</option><option>華廈</option><option>公寓</option><option>透天</option><option>店面</option><option>土地</option><option>其他</option></select></label>
+        <label>大概幾坪<input name="坪數" placeholder="例如 35"></label>
+        <label>屋齡大概<input name="屋齡" placeholder="例如 15 年"></label>
+        <label class="wide">想補充的<textarea name="補充" placeholder="有車位、剛裝潢、想什麼時候賣…"></textarea></label>
       </div>
+      <button class="btn" type="submit">查看結果 →</button>
+      <p class="privacy">🔒 個資保護：地址只用來幫你估價，不公開、不轉給別人。這個網站不會儲存你填的資料，要你自己按送出，阿瑋才收得到。</p>
     </form>
-    <div class="result" aria-live="polite">
-      <p id="loanLabel">每月大約繳</p>
-      <p class="big en"><span id="monthly">0</span><small>元</small></p>
-      <dl id="loanMore"></dl>
-    </div>
-    <div class="row share"><button type="button" class="btn" id="loanCopy">一鍵複製結果</button><button type="button" class="btn light" id="loanPic">存成圖片分享</button></div>
-    <div class="done" id="loanShare" hidden><p role="status"></p><pre></pre><img alt="房貸試算結果圖" hidden></div>
-    <p class="note">這是用「本息平均攤還」算的參考值。實際成數、利率、年限要看銀行審核你的條件。另外還要準備稅費、代書費、仲介服務費。</p>
   </div>
 </section>
 
@@ -126,22 +192,26 @@ footer{background:var(--ink);color:#d3ddff;padding:40px var(--pad);font-size:13p
   </div>
 </section>
 
-<section id="sell">
-  <div class="intro"><h2>我的房子<br>值多少？</h2><p>填一填，傳 LINE 給我，我幫你抓附近行情。不收錢，也不用馬上賣。</p></div>
+<section id="loan">
+  <div class="intro"><h2>每個月<br>要繳多少？</h2><p>填房價就好，其他數字我先幫你填常見的，想改再改。</p></div>
   <div class="box">
-    <form class="ask" data-title="【免費估價】">
+    <form id="loanForm" onsubmit="return false">
       <div class="fields">
-        <label>怎麼稱呼你<input name="怎麼稱呼" autocomplete="name" placeholder="王先生／王小姐"></label>
-        <label>地區<select name="地區"><option>內壢</option><option>中壢</option><option>平鎮</option><option>其他</option></select></label>
-        <label class="wide">房屋地址（到門牌、樓層，估價才準）<input name="房屋地址" required autocomplete="street-address" placeholder="例如 中壢區忠孝路○○號○樓（社區名也可以一起寫）"></label>
-        <label>房子類型<select name="類型"><option>電梯大樓</option><option>華廈</option><option>公寓</option><option>透天</option><option>店面</option><option>土地</option><option>其他</option></select></label>
-        <label>大概幾坪<input name="坪數" placeholder="例如 35"></label>
-        <label>屋齡大概<input name="屋齡" placeholder="例如 15 年"></label>
-        <label class="wide">想補充的<textarea name="補充" placeholder="有車位、剛裝潢、想什麼時候賣…"></textarea></label>
+        <label>房屋總價（萬）<input name="price" type="number" inputmode="decimal" min="0" value="1200"></label>
+        <label>貸款成數（%）<input name="ratio" type="number" inputmode="decimal" min="0" max="100" value="80"></label>
+        <label>年利率（%）<input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="2.5"></label>
+        <label>貸款年限<select name="years"><option>20</option><option selected>30</option><option>40</option></select></label>
+        <label>寬限期（只繳利息）<select name="grace"><option value="0">沒有</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="5">5 年</option></select></label>
       </div>
-      <button class="btn" type="submit">查看結果 →</button>
-      <p class="privacy">🔒 個資保護：地址只用來幫你估價，不公開、不轉給別人。這個網站不會儲存你填的資料，要你自己按送出，阿瑋才收得到。</p>
     </form>
+    <div class="result" aria-live="polite">
+      <p id="loanLabel">每月大約繳</p>
+      <p class="big en"><span id="monthly">0</span><small>元</small></p>
+      <dl id="loanMore"></dl>
+    </div>
+    <div class="row share"><button type="button" class="btn" id="loanCopy">一鍵複製結果</button><button type="button" class="btn light" id="loanPic">存成圖片分享</button></div>
+    <div class="done" id="loanShare" hidden><p role="status"></p><pre></pre><img alt="房貸試算結果圖" hidden></div>
+    <p class="note">這是用「本息平均攤還」算的參考值。實際成數、利率、年限要看銀行審核你的條件。另外還要準備稅費、代書費、仲介服務費。</p>
   </div>
 </section>
 
@@ -219,19 +289,19 @@ function drawCard(){
   const x=c.getContext('2d');
   const t=(s,px,py,size,color,weight=900,align='left',max=W-140)=>{x.font=`${weight} ${size}px "Noto Sans TC","Microsoft JhengHei",sans-serif`;x.fillStyle=color;x.textAlign=align;x.fillText(s,px,py,max)};
   const box=(px,py,w,h,r,color)=>{x.fillStyle=color;x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill()};
-  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0c1d99');g.addColorStop(.55,'#1c3fee');g.addColorStop(1,'#4d8dff');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#a81517');g.addColorStop(.55,'#e0292b');g.addColorStop(1,'#e0292b');
   x.fillStyle=g;x.fillRect(0,0,W,H);
   t('房貸試算',70,140,84,'#fff');
   t(last.cond,70,208,34,'#dbe6ff',500);
   box(50,260,W-100,300,44,'#fff');
-  t(last.label,W/2,340,40,'#0a0f2e',900,'center');
-  t(last.monthly+' 元',W/2,490,130,'#1c3fee',900,'center');
+  t(last.label,W/2,340,40,'#141212',900,'center');
+  t(last.monthly+' 元',W/2,490,130,'#e0292b',900,'center');
   last.rows.forEach(([k,v],i)=>{const y=600+i*86;box(50,y,W-100,72,22,'rgba(255,255,255,.16)');t(k,84,y+48,32,'#dbe6ff',500);t(v,W-84,y+49,38,'#fff',900,'right',560)});
   t(HINT,70,1115,28,'#dbe6ff',500);
-  box(0,1150,W,200,0,'#0a0f2e');
+  box(0,1150,W,200,0,'#141212');
   t(FOOT[0],70,1215,36,'#fff');
-  t(FOOT[1],70,1265,28,'#d3ddff',500);
-  t(FOOT[2],70,1310,28,'#d3ddff',500);
+  t(FOOT[1],70,1265,28,'#e4e0d8',500);
+  t(FOOT[2],70,1310,28,'#e4e0d8',500);
   return c.toDataURL('image/png');
 }
 $('#loanPic').onclick=()=>{

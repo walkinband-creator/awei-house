@@ -1,0 +1,24 @@
+/* 全站一致外觀：深色直角頂欄、紅黑配色、陰影 */
+body{background:#ded6ce}
+body header{position:fixed;top:0;left:0;right:0;translate:none;width:100%;max-width:none;border-radius:0;height:68px;margin:0;padding:0 clamp(12px,3vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141212;color:#fff;border-bottom:4px solid #e0292b;box-shadow:0 14px 30px -20px #000;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:60}
+body header a.brand,body header nav a{color:#fff}
+body header nav a{border-radius:0}
+body header nav a:hover{background:#ffffff1f;color:#fff}
+body header .btn{border-radius:4px;min-height:42px;padding:0 18px;white-space:nowrap}
+body header .btn.light{background:transparent;color:#fff;border:1.5px solid #ffffff66;box-shadow:none}
+body header .btn.sellbtn{background:#ffd166;color:#141212;box-shadow:none}
+body header .row{flex-wrap:nowrap;gap:8px;margin:0}
+body .btn,body .chips span,body .pill{border-radius:4px}
+body:not(.home){padding-top:68px}
+@media (max-width:900px){
+ body header{height:60px;justify-content:space-between}
+ body header{padding:0 10px}
+ body.home header .btn{display:none}
+ body.home header .btn.sellbtn{display:inline-flex}
+ body:not(.home) header .btn.light{display:none}
+ body header .btn{padding:0 12px;font-size:14px}
+ body:not(.home){padding-top:60px}
+}
+/* 內頁大標區：和首頁同一套深色 */
+body:not(.home) .banner{background:radial-gradient(90% 90% at 0% 0%,#5a191c 0%,transparent 65%),linear-gradient(165deg,#1b1719,#0d0c0e);color:#fff;border-radius:0}
+body:not(.home) main .btn.light,body .banner .btn.light{background:#fff;color:#141212;border:1px solid #14121226}
